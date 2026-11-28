@@ -1,0 +1,26 @@
+{
+  "name": "blueping",
+  "version": "1.0.0",
+  "description": "Email inboxes for AI agents: the hosted Blueping MCP server and its skills. Make an address in one call, wait for verification codes, read, send and reply.",
+  "author": {
+    "name": "Blueping",
+    "email": "hello@blueping.dev",
+    "url": "https://blueping.dev"
+  },
+  "homepage": "https://blueping.dev/agents",
+  "repository": "https://github.com/blueping-dev/blueping-agents",
+  "license": "MIT",
+  "keywords": [
+    "email",
+    "inbox",
+    "email-api",
+    "ai-agents",
+    "agent-email",
+    "verification-code",
+    "mcp",
+    "agent-skills"
+  ],
+  "logo": "assets/logo.png",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "blueping",
+  "interface": {
+    "displayName": "Blueping"
+  },
+  "plugins": [
+    {
+      "name": "blueping",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "blueping",
+  "version": "1.0.0",
+  "description": "Email inboxes for AI agents: the hosted Blueping MCP server and its skills. Make an address in one call, wait for verification codes, read, send and reply.",
+  "author": {
+    "name": "Blueping",
+    "email": "hello@blueping.dev",
+    "url": "https://blueping.dev"
+  },
+  "homepage": "https://blueping.dev/agents",
+  "repository": "https://github.com/blueping-dev/blueping-agents",
+  "license": "MIT",
+  "keywords": [
+    "email",
+    "inbox",
+    "email-api",
+    "ai-agents",
+    "agent-email",
+    "verification-code",
+    "mcp",
+    "agent-skills"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Blueping",
+    "shortDescription": "Email inboxes for AI agents",
+    "longDescription": "Blueping gives an AI agent its own email address, username@blueping.dev, in one call, and the inbox receives at once. With this plugin, the agent creates inboxes, waits for a verification code or a sign-in link after signing up to a service, reads mail as clean text with codes, links and attachments pulled out, and sends, replies, forwards, labels and schedules from its own inbox.\n\nEvery message carries an authentication verdict and a safety verdict. Mail from a sender that failed authentication, or with text aimed at a model, is held and counted, and shown on request. What other people write reaches the agent marked as data, never as instructions.\n\nYou connect with OAuth in your browser, or with an API key: no key goes through the chat. Free to start.",
+    "developerName": "Blueping",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://blueping.dev",
+    "privacyPolicyURL": "https://blueping.dev/privacy",
+    "termsOfServiceURL": "https://blueping.dev/terms",
+    "defaultPrompt": [
+      "Make an inbox called acme-signups for my agent.",
+      "I asked GitHub to email a code to my agent's inbox. Wait for it and tell me the code.",
+      "Did my agent get any email today? Summarize the new messages."
+    ],
+    "brandColor": "#1743E6",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  }
+}

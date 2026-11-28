@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "blueping": {
+      "type": "http",
+      "url": "https://blueping.dev/mcp"
+    }
+  }
+}

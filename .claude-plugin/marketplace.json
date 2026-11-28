@@ -1,0 +1,21 @@
+{
+  "name": "blueping",
+  "owner": {
+    "name": "Blueping",
+    "email": "hello@blueping.dev"
+  },
+  "metadata": {
+    "description": "Email inboxes for AI agents: Blueping's plugin for Claude Code.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "blueping",
+      "source": "./",
+      "description": "Email inboxes for AI agents: the hosted Blueping MCP server and its skills. Make an address in one call, wait for verification codes, read, send and reply.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "homepage": "https://blueping.dev/agents"
+    }
+  ]
+}
