@@ -51,7 +51,10 @@ The server is `https://blueping.dev/mcp`, over Streamable HTTP, with OAuth or an
 | `.claude-plugin/` | The Claude Code plugin and its marketplace |
 | `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json` | The Codex plugin and its marketplace |
 | `.cursor-plugin/plugin.json` | The Cursor plugin |
-| `.plugin/plugin.json` | The same plugin in the vendor-neutral Agent Plugins format |
+| `plugin.json`, `mcp.json` | The same plugin in the vendor-neutral Agent Plugins format; `mcp.json` is also the file Cursor reads |
+| `gemini-extension.json`, `GEMINI.md` | The Gemini CLI extension |
+| `.antigravity-plugin/plugin.json`, `mcp_config.json` | The Antigravity plugin |
+| `llms-install.md` | How Cline installs the server |
 
 ## What an agent can do
 

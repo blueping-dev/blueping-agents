@@ -1,0 +1,16 @@
+{
+  "name": "blueping",
+  "displayName": "Blueping",
+  "description": "Email inboxes for AI agents. Blueping gives each agent its own address in one API call, and reads its mail as clean JSON with codes, links and attachments.",
+  "version": "1.0.0",
+  "logo": "assets/logo-square.svg",
+  "suggestedPrompts": [
+    "Make an inbox called acme-signups for my agent.",
+    "I asked GitHub to email a code to my agent's inbox. Wait for it and tell me the code.",
+    "Did my agent get any email today? Summarize the new messages."
+  ],
+  "author": {
+    "name": "Blueping",
+    "url": "https://blueping.dev"
+  }
+}

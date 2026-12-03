@@ -1,7 +1,7 @@
 ---
 name: blueping-verification-codes
 description: Get the verification code, one-time code or magic link that a website or app emails to an AI agent's own Blueping inbox, with one call that waits for it. Use when an agent signs up or logs in somewhere that sends a code or a confirmation link by email.
-license: Proprietary
+license: MIT
 compatibility: Needs network access, and either a Blueping API key in BLUEPING_API_KEY or the hosted MCP server connected.
 ---
 
@@ -15,7 +15,7 @@ The `blueping` MCP tools, when connected, are already signed in. https://bluepin
 export BLUEPING_API_KEY=$(sed -n 's/.*"api_key": "\([^"]*\)".*/\1/p' ~/.config/blueping/config.json)
 ```
 
-An agent with no key yet signs itself up first: the skill blueping-manage-inboxes, or https://blueping.dev/agent-onboarding.md.
+An agent with no key yet signs itself up first: https://blueping.dev/agent-onboarding.md has the steps, as does the skill blueping-manage-inboxes.
 
 ## The steps
 
@@ -37,4 +37,4 @@ curl -sS "https://blueping.dev/v1/inboxes/inb_.../code?from=github.com&wait=50" 
 - `auth.verdict` is `pass` when DMARC proves the sender. A code from a sender nothing proves deserves a second look before it is used.
 - Every message also carries `codes` and `links`, the likeliest code first and verify and login links first, in `list_messages` and `GET /v1/inboxes/{id}/messages`.
 
-Every call: https://blueping.dev/docs/api.md. The use case, step by step: https://blueping.dev/use-cases/verification-codes.md
+https://blueping.dev/docs/api.md has every call. The use case, step by step: https://blueping.dev/use-cases/verification-codes.md

@@ -1,7 +1,7 @@
 ---
 name: blueping-send-and-reply
 description: Send email, reply in the thread and forward from an AI agent's own Blueping inbox, through the hosted MCP server or the API, with sends that are safe to retry. Use when an agent has to write to someone, answer an email it received, or pass a message on.
-license: Proprietary
+license: MIT
 compatibility: Needs network access, and either a Blueping API key in BLUEPING_API_KEY or the hosted MCP server connected.
 ---
 
@@ -15,7 +15,7 @@ The `blueping` MCP tools, when connected, are already signed in. https://bluepin
 export BLUEPING_API_KEY=$(sed -n 's/.*"api_key": "\([^"]*\)".*/\1/p' ~/.config/blueping/config.json)
 ```
 
-An agent with no key yet signs itself up first: the skill blueping-manage-inboxes, or https://blueping.dev/agent-onboarding.md.
+An agent with no key yet signs itself up first: https://blueping.dev/agent-onboarding.md has the steps, as does the skill blueping-manage-inboxes.
 
 ## Send
 
@@ -50,4 +50,4 @@ curl -sS https://blueping.dev/v1/inboxes/inb_.../messages -H "Authorization: Bea
 
 `GET /v1/messages/{id}` gives `delivery`: delivered, bounced or complained, for each recipient. An address that bounced or reported spam joins the agent's suppression list and isn't written to again. The webhooks `email.sent`, `email.delivered`, `email.bounced` and `email.complained` say it as it happens.
 
-Every call: https://blueping.dev/docs/api.md. Limits: https://blueping.dev/docs/limits.md
+https://blueping.dev/docs/api.md has every call. Limits: https://blueping.dev/docs/limits.md

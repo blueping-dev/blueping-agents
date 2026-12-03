@@ -1,4 +1,5 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "blueping",
   "version": "1.0.0",
   "description": "Email inboxes for AI agents: the hosted Blueping MCP server and its skills. Make an address in one call, wait for verification codes, read, send and reply.",
@@ -19,7 +20,5 @@
     "verification-code",
     "mcp",
     "agent-skills"
-  ],
-  "skills": "./skills/",
-  "mcpServers": "./.mcp.json"
+  ]
 }

@@ -1,0 +1,10 @@
+{
+  "name": "blueping",
+  "version": "1.0.0",
+  "mcpServers": {
+    "blueping": {
+      "httpUrl": "https://blueping.dev/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
