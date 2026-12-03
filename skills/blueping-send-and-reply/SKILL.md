@@ -1,6 +1,6 @@
 ---
 name: blueping-send-and-reply
-description: Send email, reply in the thread and forward from an AI agent's own Blueping inbox, through the hosted MCP server or the API, with sends that are safe to retry. Use when an agent has to write to someone, answer an email it received, or pass a message on.
+description: "Send email, reply in the thread and forward from an AI agent's own Blueping inbox, through the hosted MCP server or the API, with sends that are safe to retry. Use when an agent has to write to someone, answer an email it received, or pass a message on."
 license: MIT
 compatibility: Needs network access, and either a Blueping API key in BLUEPING_API_KEY or the hosted MCP server connected.
 ---

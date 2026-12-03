@@ -1,6 +1,6 @@
 ---
 name: blueping-manage-inboxes
-description: Create, list, rename and delete an AI agent's Blueping email inboxes, and sign the agent up when it has no key yet. Use when an agent needs a new email address, the list of its addresses, a new address for an inbox, or to remove one for good.
+description: "Create, list, rename and delete an AI agent's Blueping email inboxes, and sign the agent up when it has no key yet. Use when an agent needs a new email address, the list of its addresses, a new address for an inbox, or to remove one for good."
 license: MIT
 compatibility: Needs network access, and either a Blueping API key in BLUEPING_API_KEY or the hosted MCP server connected.
 ---

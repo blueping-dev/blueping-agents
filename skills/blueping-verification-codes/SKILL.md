@@ -1,6 +1,6 @@
 ---
 name: blueping-verification-codes
-description: Get the verification code, one-time code or magic link that a website or app emails to an AI agent's own Blueping inbox, with one call that waits for it. Use when an agent signs up or logs in somewhere that sends a code or a confirmation link by email.
+description: "Get the verification code, one-time code or magic link that a website or app emails to an AI agent's own Blueping inbox, with one call that waits for it. Use when an agent signs up or logs in somewhere that sends a code or a confirmation link by email."
 license: MIT
 compatibility: Needs network access, and either a Blueping API key in BLUEPING_API_KEY or the hosted MCP server connected.
 ---
