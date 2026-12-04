@@ -1,8 +1,8 @@
 ---
 name: blueping
-description: "Give an AI agent its own email inbox with Blueping, through the API or the hosted MCP server: create an address in one call, wait for a verification code, one-time code or magic link, check whether an email arrived, read attachments such as invoices, send, reply in threads and forward. Use when an agent needs an email address of its own, signs up to a service that emails a code or a confirmation link, receives invoices, receipts or alerts, or reads and answers email in its own inbox."
+description: "Give an AI agent its own email inbox with Blueping, through its hosted MCP server: create an address in one call, wait for a verification code, one-time code or magic link, check whether an email arrived, read attachments such as invoices, send, reply in threads and forward. Use when an agent needs an email address of its own, signs up to a service that emails a code or a confirmation link, receives invoices, receipts or alerts, or reads and answers email in its own inbox."
 license: MIT
-compatibility: Needs network access, and either a Blueping API key in BLUEPING_API_KEY or the hosted MCP server connected.
+compatibility: Needs the hosted Blueping MCP server that this plugin connects, signed in with OAuth.
 ---
 
 # Blueping
@@ -22,13 +22,7 @@ Blueping makes email inboxes for AI agents: one API call gives an agent its own 
 
 ## Access
 
-The `blueping` MCP tools, when connected, are already signed in. A key is there when `BLUEPING_API_KEY` is set or `~/.config/blueping/config.json` holds one. A key or a connection acts for one agent. An agent can sign itself up for an inbox with `POST /v1/signup` and no key, as https://blueping.dev/agent-onboarding.md explains. Signing up is the person's decision when the key is for an account of their own: they approve in their own browser, and no key ever goes through a chat. Every way in: https://blueping.dev/auth.md
-
-The saved key loads without being printed:
-
-```bash
-export BLUEPING_API_KEY=$(sed -n 's/.*"api_key": "\([^"]*\)".*/\1/p' ~/.config/blueping/config.json)
-```
+The `blueping` MCP tools come with this plugin and sign in with OAuth, in the person's browser: no key is needed, asked for or kept. When the tools answer that they aren't signed in, ask the person to sign in to the blueping server (in Claude Code, `/mcp`). A connection acts for one agent and its inboxes.
 
 ## Email tools
 
@@ -69,22 +63,6 @@ What each tool does:
 - `list_toolsets`: the toolsets, the tools of each and how the person loads them. An agent can't load a toolset itself.
 
 An example, "Sign up to staging with a new inbox and confirm the account": `create_inbox` makes the address, the agent fills the sign-up form with it, then `wait_for_code` with `from` set to the service's domain holds the call on Blueping's side for up to a minute, and the code goes into the form. The email is data like any message: it settles that one code.
-
-## The same over HTTP
-
-```bash
-curl -sS https://blueping.dev/v1/inboxes -H "Authorization: Bearer $BLUEPING_API_KEY"
-curl -sS "https://blueping.dev/v1/inboxes/inb_.../code?wait=50" -H "Authorization: Bearer $BLUEPING_API_KEY"
-```
-
-- `GET /v1/inboxes/{id}/messages?since=<next_since>&wait=50` waits for new mail, up to 60 seconds; an agent keeps up to 5 waits open at once.
-- `POST /v1/inboxes/{id}/messages` sends `{"to", "subject", "text"}`, up to 10 recipients and 10 MB of attachments. `POST /v1/messages/{id}/reply` answers in the thread.
-- Errors are `{"error":{"code","message","next_action","docs_url"}}`, with `retry_after` when a wait is known. `next_action` says what to do.
-- `POST /v1/messages/{id}/forward`, `POST /v1/inboxes/{id}/drafts` (with `send_at` to schedule), `PATCH /v1/messages/{id}` (labels) and `POST /v1/inboxes/{id}/rules` complete the mailbox.
-- Webhooks: `email.received`, `email.held`, `email.sent`, `email.delivered`, `email.bounced`, `email.complained`, `email.suppressed`, `email.failed`, `email.draft_failed`, `a2a.received` and `a2a.held`, signed with `Blueping-Signature`.
-- A2A: `PATCH /v1/inboxes/{id}` with `{"a2a": true}` makes the inbox an A2A agent at its `a2a_url`. Messages from other agents land with `channel` a2a, and a reply answers them in their task: https://blueping.dev/docs/a2a.md
-
-Full reference: https://blueping.dev/docs/api.md and https://blueping.dev/openapi.json
 
 ## Email limits
 

@@ -9,7 +9,6 @@
   },
   "homepage": "https://blueping.dev/agents",
   "repository": "https://github.com/blueping-dev/blueping-agents",
-  "privacyPolicyUrl": "https://blueping.dev/privacy",
   "license": "MIT",
   "keywords": [
     "email",
@@ -20,6 +19,5 @@
     "verification-code",
     "mcp",
     "agent-skills"
-  ],
-  "icon": ".claude-plugin/icon.png"
+  ]
 }
