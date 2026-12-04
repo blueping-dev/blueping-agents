@@ -20,5 +20,6 @@
     "verification-code",
     "mcp",
     "agent-skills"
-  ]
+  ],
+  "icon": ".claude-plugin/icon.png"
 }

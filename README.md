@@ -48,7 +48,7 @@ The server is `https://blueping.dev/mcp`, over Streamable HTTP, with OAuth or an
 | `skills/blueping-send-and-reply/SKILL.md` | One task: send, reply in the thread and forward, safe to retry |
 | `skills/blueping-manage-inboxes/SKILL.md` | One task: sign the agent up, then create, list, rename and delete its inboxes |
 | `.mcp.json` | The hosted MCP server |
-| `.claude-plugin/` | The Claude Code plugin and its marketplace |
+| `claude/`, `.claude-plugin/marketplace.json` | The Claude Code plugin, in a folder of its own, and its marketplace |
 | `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json` | The Codex plugin and its marketplace |
 | `.cursor-plugin/plugin.json` | The Cursor plugin |
 | `plugin.json`, `mcp.json` | The same plugin in the vendor-neutral Agent Plugins format; `mcp.json` is also the file Cursor reads |

@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "blueping",
-      "source": "./",
+      "source": "./claude",
       "description": "Email inboxes for AI agents: the hosted Blueping MCP server and its skills. Make an address in one call, wait for verification codes, read, send and reply.",
       "version": "1.0.0",
       "category": "productivity",
