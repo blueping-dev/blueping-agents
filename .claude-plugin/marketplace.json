@@ -12,7 +12,7 @@
     {
       "name": "blueping",
       "source": "./claude",
-      "description": "Email inboxes for AI agents: the hosted Blueping MCP server and its skills. Make an address in one call, wait for verification codes, read, send and reply.",
+      "description": "Email inboxes for AI agents: create an address in one call, then read verification codes, OTPs and magic links as clean JSON. Let Claude sign up for services on its own, or test your app's sign-up, 2FA and password reset emails end to end. Send, reply and forward from the same inbox. Signs in with OAuth, no API key to paste. Free to start.",
       "version": "1.0.0",
       "category": "productivity",
       "homepage": "https://blueping.dev/agents"
