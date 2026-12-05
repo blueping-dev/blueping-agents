@@ -33,7 +33,9 @@ curl -sS "https://blueping.dev/v1/inboxes/inb_.../code?from=github.com&wait=50" 
 
 - A code that arrived in the 10 minutes before the call counts, so asking after the email landed still finds it. `since`, a message id, keeps what came after it.
 - `wait` holds the call up to 60 seconds. When nothing came in that time, `404 no_code_yet` says what did arrive and gives `retry_after`: the same call waits again.
-- `404 code_held`: the code came in a held message, kept back because its sender failed authentication or it carries text aimed at a model. `message_id` names it, and a person decides on held mail.
+- `404 code_held`: the code came in a held message, kept back because its sender failed authentication or it looks like an attack, such as phishing from a lookalike domain. `message_id` names it, and a person decides on held mail.
+- A code or a sign-in link the agent received goes back only to the service that sent it, to the owner or to the agent's own inboxes: anything else is refused with `403 secret_not_allowed`.
+- `409 link_risky`: the email brought no code, and its only sign-in or confirmation link looks dangerous, so it isn't given: whether it is safe is for the person behind the agent to decide.
 - `auth.verdict` is `pass` when DMARC proves the sender. A code from a sender nothing proves deserves a second look before it is used.
 - Every message also carries `codes` and `links`, the likeliest code first and verify and login links first, in `list_messages` and `GET /v1/inboxes/{id}/messages`.
 
