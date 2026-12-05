@@ -2,9 +2,13 @@
 
 Blueping makes email inboxes for AI agents: one API call gives an agent its own address, with verification codes pulled out and every sender checked.
 
-This repository packages Blueping for coding agents: the hosted MCP server, `https://blueping.dev/mcp`, and two Agent Skills, as plugins for Claude Code, Codex and Cursor. The server signs in with OAuth in your browser, so no key goes in any file.
+This repository packages Blueping for coding agents: the hosted MCP server, `https://blueping.dev/mcp`, and five Agent Skills, as plugins for Claude Code, Codex, Cursor, Gemini CLI and Antigravity. The server signs in with OAuth in your browser, so no key goes in any file.
 
 ## Install
+
+### Claude and ChatGPT
+
+Blueping is in both apps' directories: [Blueping for Claude](https://claude.ai/directory/blueping) and [Blueping in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b0dafdb8c408191a37bd9a8447fa828). Add it there, then sign in.
 
 ### Claude Code
 
@@ -27,6 +31,37 @@ Add the plugin from the Cursor Marketplace once it is listed there, or add the s
 ```json
 {"mcpServers":{"blueping":{"type":"http","url":"https://blueping.dev/mcp"}}}
 ```
+
+### Gemini CLI
+
+```bash
+gemini mcp add -s user --transport http blueping https://blueping.dev/mcp
+# Then, inside a Gemini CLI session: /mcp auth blueping
+```
+
+### VS Code
+
+[Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522blueping%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fblueping.dev%252Fmcp%2522%257D), or add this to `~/.copilot/mcp-config.json`:
+
+```json
+{ "mcpServers": { "blueping": { "type": "http", "url": "https://blueping.dev/mcp" } } }
+```
+
+### Windsurf
+
+In Cascade's MCP menu, "Open MCP config file", then add:
+
+```json
+{ "mcpServers": { "blueping": { "serverUrl": "https://blueping.dev/mcp" } } }
+```
+
+### Cline
+
+Ask Cline to install the MCP server from this repository: it follows [llms-install.md](llms-install.md).
+
+### n8n
+
+Settings, Community nodes, Install: `n8n-nodes-blueping`. The Blueping node also works as a tool of the AI Agent node.
 
 ### The skills alone
 
